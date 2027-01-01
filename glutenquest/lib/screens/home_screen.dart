@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'quiz_screen.dart';
 import 'profile_screen.dart';
+import 'learning_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -224,12 +225,19 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 8),
 
-          ListTile(
+         ListTile(
             leading: const Icon(Icons.menu_book),
             title: const Text('Learn'),
-            subtitle: const Text('Explore quiz topics'),
+            subtitle: const Text('Explore quiz topics and food scanning'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LearningScreen(),
+                ),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.emoji_events_outlined),
